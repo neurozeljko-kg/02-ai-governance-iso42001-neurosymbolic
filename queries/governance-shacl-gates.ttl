@@ -1,0 +1,58 @@
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix aigov: <http://neurozeljko.org/ontologies/ai-governance-iso42001#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+<http://neurozeljko.org/shapes/ai-governance-shacl>
+    a owl:Ontology ;
+    sh:declare [
+        sh:prefix "aigov" ;
+        sh:namespace "http://neurozeljko.org/ontologies/ai-governance-iso42001#"^^xsd:anyURI ;
+    ] .
+
+aigov:HighRiskArticle14ConformityShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf aigov:exhibitsRiskProfile ;
+    sh:severity sh:Violation ;
+
+    sh:property [
+        sh:path aigov:hasSystemRegistryID ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "EU AI Act Violation: High-risk AI system must have exactly one string registry ID."@en ;
+    ] ;
+
+    sh:property [
+        sh:path aigov:overseenBy ;
+        sh:minCount 1 ;
+        sh:class aigov:HumanOversightOfficer ;
+        sh:message "EU AI Act Art. 14 Violation: High-risk AI system lacks an assigned HumanOversightOfficer."@en ;
+    ] ;
+
+    sh:property [
+        sh:path ( aigov:implementsControl aigov:fulfillsStatutoryObligation ) ;
+        sh:hasValue aigov:Obligation_EUAIAct_Art14 ;
+        sh:message "ISO 42001 / EU AI Act Violation: System does not satisfy Article 14 obligation via an implemented ISO 42001 control."@en ;
+    ] ;
+
+    sh:property [
+        sh:path ( aigov:evaluatedByProcess aigov:producesArtifact ) ;
+        sh:minCount 1 ;
+        sh:class aigov:AlgorithmicImpactAssessment ;
+        sh:message "ISO 42001 Governance Violation: System lacks an AlgorithmicImpactAssessment produced by a RiskAssessmentProcess."@en ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "RDF-star Provenance Block: High-risk AI system has an assertion with auditConfidence < 0.90 or unverified status."@en ;
+        sh:prefixes <http://neurozeljko.org/shapes/ai-governance-shacl> ;
+        sh:select """
+            SELECT $this ?pred ?obj ?conf ?status
+            WHERE {
+                << $this ?pred ?obj >> aigov:auditConfidence ?conf ;
+                                      aigov:verificationStatus ?status .
+                FILTER (?conf < 0.90 || STRSTARTS(?status, "Unverified"))
+            }
+        """ ;
+    ] .

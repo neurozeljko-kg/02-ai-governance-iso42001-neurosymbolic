@@ -1,0 +1,30 @@
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix scheme: <http://neurozeljko.org/ontologies/iso42001-euaiact-skos/> .
+
+scheme:RegulatoryCrosswalkScheme
+    a skos:ConceptScheme ;
+    dct:title "ISO/IEC 42001 to EU AI Act Regulatory Crosswalk"@en ;
+    skos:hasTopConcept scheme:Concept_ISO42001_A9_2, scheme:Concept_ISO42001_A6_1_2 .
+
+scheme:Concept_ISO42001_A9_2
+    a skos:Concept ;
+    skos:inScheme scheme:RegulatoryCrosswalkScheme ;
+    skos:prefLabel "ISO/IEC 42001 Clause A.9.2 - Human Oversight"@en ;
+    skos:exactMatch scheme:Concept_EUAIAct_Art14 .
+
+scheme:Concept_EUAIAct_Art14
+    a skos:Concept ;
+    skos:inScheme scheme:RegulatoryCrosswalkScheme ;
+    skos:prefLabel "EU AI Act Article 14 - Human Oversight"@en .
+
+scheme:Concept_ISO42001_A6_1_2
+    a skos:Concept ;
+    skos:inScheme scheme:RegulatoryCrosswalkScheme ;
+    skos:prefLabel "ISO/IEC 42001 Clause A.6.1.2 - AI Risk Assessment"@en ;
+    skos:closeMatch scheme:Concept_EUAIAct_Art9 .
+
+scheme:Concept_EUAIAct_Art9
+    a skos:Concept ;
+    skos:inScheme scheme:RegulatoryCrosswalkScheme ;
+    skos:prefLabel "EU AI Act Article 9 - Risk Management System"@en .

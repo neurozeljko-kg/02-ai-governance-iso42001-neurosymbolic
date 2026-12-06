@@ -1,0 +1,247 @@
+@prefix : <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-6/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-6/> .
+
+<http://neurozeljko.org/ontologies/ai-governance-iso42001> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#evaluatedByProcess
+:evaluatedByProcess rdf:type owl:ObjectProperty ;
+                    rdfs:domain :AISystem ;
+                    rdfs:range :RiskAssessmentProcess .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#exhibitsRiskProfile
+:exhibitsRiskProfile rdf:type owl:ObjectProperty ;
+                     rdfs:domain :AISystem ;
+                     rdfs:range :AlgorithmicRiskProfile .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#fulfillsStatutoryObligation
+:fulfillsStatutoryObligation rdf:type owl:ObjectProperty ;
+                             rdfs:domain :ISO42001Control ;
+                             rdfs:range :EUAIActObligation .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#hasEvidence
+:hasEvidence rdf:type owl:ObjectProperty ;
+             rdfs:domain :AISystem ;
+             rdfs:range :AlgorithmicImpactAssessment .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#hasGovernedAssessment
+:hasGovernedAssessment rdf:type owl:ObjectProperty ;
+                       rdfs:domain :AISystem ;
+                       rdfs:range :AlgorithmicImpactAssessment ;
+                       owl:propertyChainAxiom ( :evaluatedByProcess
+                                                :producesArtifact
+                                              ) .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#implementsControl
+:implementsControl rdf:type owl:ObjectProperty ;
+                   rdfs:domain :AISystem ;
+                   rdfs:range :ISO42001Control .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#overseenBy
+:overseenBy rdf:type owl:ObjectProperty ;
+            owl:inverseOf :overseesSystem ;
+            rdfs:domain :AISystem ;
+            rdfs:range :HumanOversightOfficer .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#overseesSystem
+:overseesSystem rdf:type owl:ObjectProperty ;
+                rdfs:domain :HumanOversightOfficer ;
+                rdfs:range :AISystem .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#producesArtifact
+:producesArtifact rdf:type owl:ObjectProperty ;
+                  rdfs:domain :RiskAssessmentProcess ;
+                  rdfs:range :AlgorithmicImpactAssessment .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#satisfiesRegulatoryObligation
+:satisfiesRegulatoryObligation rdf:type owl:ObjectProperty ;
+                               rdfs:domain :AISystem ;
+                               rdfs:range :EUAIActObligation ;
+                               owl:propertyChainAxiom ( :implementsControl
+                                                        :fulfillsStatutoryObligation
+                                                      ) .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#aiaApprovalStatus
+:aiaApprovalStatus rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :AlgorithmicImpactAssessment ;
+                   rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#auditConfidence
+:auditConfidence rdf:type owl:DatatypeProperty ;
+                 rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#euAiActArticle
+:euAiActArticle rdf:type owl:DatatypeProperty ;
+                rdfs:domain :EUAIActObligation ;
+                rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#hasAuditorLicenseID
+:hasAuditorLicenseID rdf:type owl:DatatypeProperty ,
+                              owl:FunctionalProperty ;
+                     rdfs:domain :HumanOversightOfficer ;
+                     rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#hasSystemRegistryID
+:hasSystemRegistryID rdf:type owl:DatatypeProperty ,
+                              owl:FunctionalProperty ;
+                     rdfs:domain :AISystem ;
+                     rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#iso42001Clause
+:iso42001Clause rdf:type owl:DatatypeProperty ;
+                rdfs:domain :ISO42001Control ;
+                rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#verificationStatus
+:verificationStatus rdf:type owl:DatatypeProperty ;
+                    rdfs:range xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#AISystem
+:AISystem rdf:type owl:Class ;
+          rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000040> .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#AlgorithmicImpactAssessment
+:AlgorithmicImpactAssessment rdf:type owl:Class ;
+                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000031> .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#AlgorithmicRiskProfile
+:AlgorithmicRiskProfile rdf:type owl:Class ;
+                        rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000016> .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#Article14_Conformant_AISystem
+:Article14_Conformant_AISystem rdf:type owl:Class ;
+                               owl:equivalentClass [ owl:intersectionOf ( :EU_AI_Act_AnnexIII_HighRisk_System
+                                                                          [ rdf:type owl:Restriction ;
+                                                                            owl:onProperty :overseenBy ;
+                                                                            owl:someValuesFrom :HumanOversightOfficer
+                                                                          ]
+                                                                          [ rdf:type owl:Restriction ;
+                                                                            owl:onProperty :satisfiesRegulatoryObligation ;
+                                                                            owl:hasValue :Obligation_EUAIAct_Art14
+                                                                          ]
+                                                                        ) ;
+                                                     rdf:type owl:Class
+                                                   ] ;
+                               rdfs:subClassOf :EU_AI_Act_AnnexIII_HighRisk_System .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#EUAIActObligation
+:EUAIActObligation rdf:type owl:Class ;
+                   rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000031> .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#EU_AI_Act_AnnexIII_HighRisk_System
+:EU_AI_Act_AnnexIII_HighRisk_System rdf:type owl:Class ;
+                                    owl:equivalentClass [ owl:intersectionOf ( :AISystem
+                                                                               [ rdf:type owl:Restriction ;
+                                                                                 owl:onProperty :exhibitsRiskProfile ;
+                                                                                 owl:hasValue :AnnexIII_HighRisk_Profile
+                                                                               ]
+                                                                             ) ;
+                                                          rdf:type owl:Class
+                                                        ] ;
+                                    rdfs:subClassOf :AISystem .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#HumanOversightOfficer
+:HumanOversightOfficer rdf:type owl:Class ;
+                       rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000040> .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#ISO42001Control
+:ISO42001Control rdf:type owl:Class ;
+                 rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000031> .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#RiskAssessmentProcess
+:RiskAssessmentProcess rdf:type owl:Class ;
+                       rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000015> .
+
+
+###  http://purl.obolibrary.org/obo/BFO_0000015
+<http://purl.obolibrary.org/obo/BFO_0000015> rdf:type owl:Class ;
+                                             rdfs:label "Process" .
+
+
+###  http://purl.obolibrary.org/obo/BFO_0000016
+<http://purl.obolibrary.org/obo/BFO_0000016> rdf:type owl:Class ;
+                                             rdfs:label "Disposition" .
+
+
+###  http://purl.obolibrary.org/obo/BFO_0000031
+<http://purl.obolibrary.org/obo/BFO_0000031> rdf:type owl:Class ;
+                                             rdfs:label "Generically Dependent Continuant" .
+
+
+###  http://purl.obolibrary.org/obo/BFO_0000040
+<http://purl.obolibrary.org/obo/BFO_0000040> rdf:type owl:Class ;
+                                             rdfs:label "Material Entity" .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#AnnexIII_HighRisk_Profile
+:AnnexIII_HighRisk_Profile rdf:type owl:NamedIndividual ,
+                                    :AlgorithmicRiskProfile .
+
+
+###  http://neurozeljko.org/ontologies/ai-governance-iso42001#Obligation_EUAIAct_Art14
+:Obligation_EUAIAct_Art14 rdf:type owl:NamedIndividual ,
+                                   :EUAIActObligation .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :AISystem
+                :AlgorithmicImpactAssessment
+                :AlgorithmicRiskProfile
+                :EUAIActObligation
+                :HumanOversightOfficer
+                :ISO42001Control
+                :RiskAssessmentProcess
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

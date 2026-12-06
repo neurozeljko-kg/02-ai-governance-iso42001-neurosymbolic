@@ -1,0 +1,17 @@
+@prefix aigov: <http://neurozeljko.org/ontologies/ai-governance-iso42001#> .
+@prefix abox:  <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-7/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# 1. Visok stupanj revizorskog povjerenja za usklađeni sustav MedTriage_LLM_v2
+<< abox:MedTriage_LLM_v2 aigov:implementsControl abox:Control_ISO42001_A9_HumanOversight >>
+    aigov:auditConfidence "0.96"^^xsd:decimal ;
+    aigov:verificationStatus "Verified_Independent_Audit"^^xsd:string .
+
+<< abox:MedTriage_LLM_v2 aigov:overseenBy abox:Lead_AI_Auditor_01 >>
+    aigov:auditConfidence "0.98"^^xsd:decimal ;
+    aigov:verificationStatus "Verified_License_Active"^^xsd:string .
+
+# 2. Nisko / neprovjereno povjerenje za rizični sustav CreditScore_XGBoost_v1
+<< abox:CreditScore_XGBoost_v1 aigov:exhibitsRiskProfile aigov:AnnexIII_HighRisk_Profile >>
+    aigov:auditConfidence "0.62"^^xsd:decimal ;
+    aigov:verificationStatus "Unverified_Self_Declaration"^^xsd:string .

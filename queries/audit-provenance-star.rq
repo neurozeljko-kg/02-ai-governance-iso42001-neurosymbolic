@@ -1,0 +1,27 @@
+PREFIX aigov: <http://neurozeljko.org/ontologies/ai-governance-iso42001#>
+PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?registryID ?system ?clause ?auditorLicense ?confidence ?status ?skosMapping
+WHERE {
+    ?system a aigov:AISystem ;
+            aigov:hasSystemRegistryID ?registryID ;
+            ?pred ?target .
+
+    << ?system ?pred ?target >> aigov:auditConfidence ?confidence ;
+                                aigov:verificationStatus ?status .
+
+    OPTIONAL {
+        ?system aigov:implementsControl ?ctrl .
+        ?ctrl aigov:iso42001Clause ?clause .
+    }
+    OPTIONAL {
+        ?system aigov:overseenBy ?auditor .
+        ?auditor aigov:hasAuditorLicenseID ?auditorLicense .
+    }
+    OPTIONAL {
+        ?isoConcept skos:exactMatch ?euConcept .
+        FILTER(CONTAINS(STR(?isoConcept), "ISO42001") && CONTAINS(STR(?euConcept), "EUAIAct"))
+        BIND(CONCAT(REPLACE(STR(?isoConcept), "^.*[#/]([^#/]+)$", "$1"), " <-> ", REPLACE(STR(?euConcept), "^.*[#/]([^#/]+)$", "$1")) AS ?skosMapping)
+    }
+}
+ORDER BY DESC(?confidence)
