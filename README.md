@@ -26,7 +26,7 @@
 Live visualization of the materialized knowledge graph inside **Ontotext GraphDB Workbench**, displaying the convergence of **BFO upper-level categories**, **OWL 2 domain classes**, **ABox AI system instances** (`MedTriage_LLM_v2` vs. `CreditScore_XGBoost_v1`), **ISO/IEC 42001 controls**, **EU AI Act Article 14 statutory obligations**, and **RDF-star audit confidence nodes** (`0.98`, `0.96`, `0.62`):
 
 <div align="center">
-  <img src="assets/neurosymbolic-governance-graph.png" alt="Neuro-Symbolic AI Governance Knowledge Graph in Ontotext GraphDB" width="100%" />
+  <img src="neurosymbolic-governance-graph.png" alt="Neuro-Symbolic AI Governance Knowledge Graph in Ontotext GraphDB" width="100%" />
   <br />
   <sub><b>Figure 1:</b> Complete materialized graph in GraphDB 11.5 (<code>Max links shown: 200</code>) linking BFO entities, OWL 2 property chains, ABox instances, and RDF-star provenance scores.</sub>
 </div>
@@ -36,30 +36,29 @@ Live visualization of the materialized knowledge graph inside **Ontotext GraphDB
 ## 🏗️ End-to-End Neuro-Symbolic Architecture
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'fontFamily': 'Inter, system-ui, sans-serif', 'fontSize': '14px' }}}%%
 flowchart TD
     subgraph L1["1. SYMBOLIC ONTOLOGY & REGULATORY CROSSWALK LAYER"]
         direction LR
-        BFO["<b>BFO Upper Ontology</b><br/>Material Entity · Role · Process · ICE"]
-        TBOX["<b>OWL 2 TBox</b> (<code>ai-governance-tbox.ttl</code>)<br/>Equivalent Classes &amp; Property Chains"]
-        SKOS["<b>SKOS Crosswalk</b> (<code>iso42001-euaiact-skos.ttl</code>)<br/><code>A.9.2</code> skos:exactMatch <code>Art. 14</code><br/><code>A.6.1.2</code> skos:closeMatch <code>Art. 9</code>"]
+        BFO["BFO 2020 Upper Ontology<br/>Material Entity · Role · Process · ICE"]
+        TBOX["OWL 2 TBox (ai-governance-tbox.ttl)<br/>Equivalent Classes & Property Chains"]
+        SKOS["SKOS Crosswalk (iso42001-euaiact-skos.ttl)<br/>A.9.2 exactMatch Art. 14 | A.6.1.2 closeMatch Art. 9"]
         BFO --> TBOX
         SKOS --> TBOX
     end
 
     subgraph L2["2. INSTANCE REGISTRY & RDF-STAR PROVENANCE LAYER"]
         direction LR
-        ABOX["<b>ABox Registry</b> (<code>ai-governance-abox.ttl</code>)<br/><code>MedTriage_LLM_v2</code> (EU-DB-HR-2026-0019)<br/><code>CreditScore_XGBoost_v1</code> (EU-DB-HR-2026-0044)"]
-        STAR["<b>RDF-star Provenance</b> (<code>audit-provenance-star.ttl</code>)<br/>Quoted Triples <code>&lt;&lt; s p o &gt;&gt;</code><br/><code>auditConfidence</code> &amp; <code>verificationStatus</code>"]
+        ABOX["ABox Registry (ai-governance-abox.ttl)<br/>MedTriage_LLM_v2 vs. CreditScore_XGBoost_v1"]
+        STAR["RDF-star Provenance (audit-provenance-star.ttl)<br/>Quoted Triples + auditConfidence & verificationStatus"]
         ABOX --> STAR
     end
 
     subgraph L3["3. REASONING & ATOMIC COMPLIANCE GATING ENGINE"]
         direction TB
-        REASONER["<b>HermiT (OWL 2 DL) &amp; GraphDB OWL2-RL</b><br/>Automated Classification &amp; Chain Materialization"]
-        SHACL["<b>SHACL-SPARQL Gate</b> (<code>governance-shacl-gates.ttl</code>)<br/><code>[http://rdf4j.org/schema/rdf4j#SHACLShapeGraph](http://rdf4j.org/schema/rdf4j#SHACLShapeGraph)</code>"]
-        PASS["✅ <b>ALLOW: MedTriage_LLM_v2</b><br/><code>sh:conforms true</code> · Art. 14 Verified · Confidence 0.96–0.98"]
-        BLOCK["🛑 <b>BLOCK: CreditScore_XGBoost_v1</b><br/><code>GraphDBShaclSailValidationException</code> · <code>sh:conforms false</code>"]
+        REASONER["HermiT (OWL 2 DL) & GraphDB OWL2-RL<br/>Automated Classification & Chain Materialization"]
+        SHACL["SHACL-SPARQL Gate (governance-shacl-gates.ttl)<br/>rdf4j:SHACLShapeGraph"]
+        PASS["ALLOW: MedTriage_LLM_v2<br/>sh:conforms true · Art. 14 Verified · Confidence 0.96-0.98"]
+        BLOCK["BLOCK: CreditScore_XGBoost_v1<br/>GraphDBShaclSailValidationException · sh:conforms false"]
 
         TBOX --> REASONER
         ABOX --> REASONER
@@ -92,8 +91,6 @@ flowchart TD
 
 ```text
 02-ai-governance-iso42001-neurosymbolic/
-├── assets/
-│   └── neurosymbolic-governance-graph.png  # Materialized GraphDB visual graph (BFO, OWL 2, ABox & RDF-star)
 ├── ontology/
 │   ├── ai-governance-tbox.ttl              # BFO-aligned OWL 2 TBox (classes, object/data properties, property chains)
 │   └── ai-governance-abox.ttl              # ABox individuals (compliant MedTriage_LLM_v2 & non-compliant CreditScore_XGBoost_v1)
@@ -105,6 +102,7 @@ flowchart TD
 │   ├── governance-shacl-gates.ttl          # SHACL NodeShapes, property path rules & SPARQL-star confidence threshold
 │   ├── owl2-chain-verification.rq          # SPARQL query verifying OWL 2 property chain materialization
 │   └── audit-provenance-star.rq            # Unified SPARQL-star + SKOS + ABox governance audit query
+├── neurosymbolic-governance-graph.png      # Materialized GraphDB visual graph (BFO, OWL 2, ABox & RDF-star)
 └── README.md
 ```
 
@@ -128,11 +126,11 @@ All domain classes are grounded under **Basic Formal Ontology (BFO)** upper-leve
 
 #### Description Logic Axioms & OWL 2 Property Chains
 * **Automated Class Definitions (verified via HermiT OWL 2 DL):**
-  $$\text{EU\_AI\_Act\_AnnexIII\_HighRisk\_System} \equiv \text{AISystem} \sqcap \exists\text{exhibitsRiskProfile}.\{\text{AnnexIII\_HighRisk\_Profile}\}$$
-  $$\text{Article14\_Conformant\_AISystem} \equiv \text{EU\_AI\_Act\_AnnexIII\_HighRisk\_System} \sqcap (\exists\text{overseenBy}.\text{HumanOversightOfficer}) \sqcap (\exists\text{satisfiesRegulatoryObligation}.\{\text{Obligation\_EUAIAct\_Art14}\}) \sqcap (\exists\text{hasGovernedAssessment}.\text{AlgorithmicImpactAssessment})$$
+  $$\mathrm{EU\_AI\_Act\_AnnexIII\_HighRisk\_System} \equiv \mathrm{AISystem} \sqcap \exists\mathrm{exhibitsRiskProfile}.\{\mathrm{AnnexIII\_HighRisk\_Profile}\}$$
+  $$\mathrm{Article14\_Conformant\_AISystem} \equiv \mathrm{EU\_AI\_Act\_AnnexIII\_HighRisk\_System} \sqcap (\exists\mathrm{overseenBy}.\mathrm{HumanOversightOfficer}) \sqcap (\exists\mathrm{satisfiesRegulatoryObligation}.\{\mathrm{Obligation\_EUAIAct\_Art14}\}) \sqcap (\exists\mathrm{hasGovernedAssessment}.\mathrm{AlgorithmicImpactAssessment})$$
 * **OWL 2 Property Chains (materialized in GraphDB `OWL2-RL`):**
-  $$\text{implementsControl} \circ \text{fulfillsStatutoryObligation} \sqsubseteq \text{satisfiesRegulatoryObligation}$$
-  $$\text{evaluatedByProcess} \circ \text{producesArtifact} \sqsubseteq \text{hasGovernedAssessment}$$
+  $$\mathrm{implementsControl} \circ \mathrm{fulfillsStatutoryObligation} \sqsubseteq \mathrm{satisfiesRegulatoryObligation}$$
+  $$\mathrm{evaluatedByProcess} \circ \mathrm{producesArtifact} \sqsubseteq \mathrm{hasGovernedAssessment}$$
 
 ---
 
